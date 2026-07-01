@@ -13,6 +13,6 @@ Live Link: nike-animated-website.vercel.app
 
 4. Tech Stack:
 -Frontend: HTML5, CSS3, JavaScript
--Web Desihn and contents:Google stitch
+-Web Design and contents:Google stitch
 -Animation:Whisk and flow
 -Deployment: Vercel

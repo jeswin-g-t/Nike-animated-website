@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>SUPRA x TOM'S Concept</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anybody:wght@600;700;800&amp;family=Geist:wght@400&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "on-tertiary": "#2f3131",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#00391f",
+                        "tertiary": "#c6c6c7",
+                        "surface-tint": "#70db9d",
+                        "outline-variant": "#3e4a41",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#002110",
+                        "tertiary-container": "#747676",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#313030",
+                        "primary-container": "#008751",
+                        "on-secondary-fixed": "#410001",
+                        "on-background": "#e5e2e1",
+                        "on-primary-fixed-variant": "#00522f",
+                        "surface": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary-fixed": "#ffdad5",
+                        "surface-container": "#201f1f",
+                        "on-primary-container": "#fdfff9",
+                        "primary-fixed": "#8df8b7",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "inverse-surface": "#e5e2e1",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#70db9d",
+                        "primary": "#70db9d",
+                        "surface-variant": "#353534",
+                        "on-secondary-fixed-variant": "#930007",
+                        "on-secondary": "#690004",
+                        "outline": "#879489",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface-variant": "#bdcabe",
+                        "inverse-primary": "#006d40",
+                        "on-tertiary-container": "#fefefe",
+                        "secondary-fixed-dim": "#ffb4aa",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-container": "#ffdcd8",
+                        "surface-dim": "#131313",
+                        "surface-bright": "#393939",
+                        "secondary-container": "#ce0210",
+                        "secondary": "#ffb4aa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "stack-lg": "48px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Anybody"],
+                        "body-lg": ["Geist"],
+                        "technical-data": ["JetBrains Mono"],
+                        "headline-lg": ["Anybody"],
+                        "body-md": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Anybody"],
+                        "display-hero": ["Anybody"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "technical-data": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-hero": ["80px", { "lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .speed-glow-primary {
+            box-shadow: 0 0 20px -5px rgba(112, 219, 157, 0.5);
+        }
+
+        .speed-glow-secondary {
+            box-shadow: 0 0 20px -5px rgba(255, 180, 170, 0.5);
+        }
+
+        .zoom-on-hover {
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .zoom-on-hover:hover {
+            transform: scale(1.05);
+        }
+
+        .kinetic-bg {
+            background: linear-gradient(135deg, rgba(18, 18, 18, 1) 0%, rgba(28, 28, 28, 1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kinetic-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(112, 219, 157, 0.05), transparent);
+            animation: speed-lines 3s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes speed-lines {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(200%);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen selection:bg-primary/30 selection:text-primary">
+    <!-- TopNavBar from JSON -->
+    <nav
+        class="bg-background/80 dark:bg-background/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-full">
+        <div class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface dark:text-on-surface">
+            SUPRA x TOM'S
+        </div>
+        <div class="hidden md:flex gap-8">
+            <!-- Active tab: Heritage, assuming this is the main concept page -->
+            <a class="font-label-caps text-label-caps text-primary font-bold border-b-2 border-primary pb-1 hover:bg-primary/10 transition-all duration-300 scale-95 active:scale-90"
+                href="#">Heritage</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors hover:bg-primary/10 transition-all duration-300 scale-95 active:scale-90"
+                href="#">Design</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors hover:bg-primary/10 transition-all duration-300 scale-95 active:scale-90"
+                href="#">Technical</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors hover:bg-primary/10 transition-all duration-300 scale-95 active:scale-90"
+                href="#">Drops</a>
+        </div>
+        <button
+            class="bg-primary text-on-primary font-label-caps text-label-caps uppercase px-6 py-3 rounded-none speed-glow-primary hover:bg-primary-fixed transition-colors">
+            PRE-ORDER
+        </button>
+    </nav>
+    <main>
+        <!-- Hero Section -->
+        <section
+            class="relative w-full h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden kinetic-bg px-margin-mobile md:px-margin-desktop">
+            <div class="absolute inset-0 z-0">
+                <img alt="Castrol Toyota Supra x Nike Dunk Low Concept"
+                    class="w-full h-full object-cover opacity-60 mix-blend-luminosity"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ2Y_xDA16p5Y_sgN0Vcr30QBm5zmzoTFbhDTMCYq13iviMDhaw0LYmZSMQWmqWjbM5cpnbaofWDU9M2qtrApH5S8ybN0PWJdt4jOsXYTCnlnFx7NdAGBnDi3Ojd4UJ8OziayKXhll7T63HgL5cRwGI-4WIlehGybCsQGm-mJm5ynDmakdylkjinT26_yygQRGneEN0rJ8srBUdGgw6IxniwwIViZLQOPTpF7QQGbN28L4aTWpQYC0raYh-od4SzEHbrk1tEct4RnE">
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent"></div>
+            </div>
+            <div class="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                <div class="col-span-1 md:col-span-8 flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-2 mb-6">
+                        <span class="w-12 h-1 bg-primary"></span>
+                        <span
+                            class="font-technical-data text-technical-data text-primary tracking-widest uppercase">Project
+                            001 // Status: Concept</span>
+                    </div>
+                    <h1
+                        class="font-display-hero text-headline-lg-mobile md:text-display-hero uppercase mb-6 leading-none">
+                        RACING HERITAGE<br>MEETS STREET STYLE
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8">
+                        The legendary Castrol Toyota Supra reimagined as a Nike Dunk Low. Precision engineering
+                        translated into street-ready technical footwear.
+                    </p>
+                    <div class="flex gap-4">
+                        <button
+                            class="bg-primary text-on-primary font-label-caps text-label-caps uppercase px-8 py-4 rounded-none speed-glow-primary hover:bg-primary-fixed transition-colors">
+                            PRE-ORDER NOW
+                        </button>
+                        <button
+                            class="border border-outline-variant text-on-surface font-label-caps text-label-caps uppercase px-8 py-4 rounded-none hover:border-primary hover:text-primary transition-colors">
+                            VIEW SPECS
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Floating Data Tags -->
+            <div class="absolute bottom-margin-desktop right-margin-desktop hidden md:flex flex-col gap-2 items-end">
+                <div
+                    class="bg-surface-container/80 backdrop-blur border border-outline-variant/30 px-4 py-2 font-technical-data text-technical-data text-on-surface-variant rounded-none">
+                    ENGINE: 3S-GTE
+                </div>
+                <div
+                    class="bg-surface-container/80 backdrop-blur border border-outline-variant/30 px-4 py-2 font-technical-data text-technical-data text-on-surface-variant rounded-none">
+                    CLASS: GT500
+                </div>
+            </div>
+        </section>
+        <!-- Heritage Section -->
+        <section class="py-stack-lg px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                <div class="col-span-1 md:col-span-5 order-2 md:order-1 relative">
+                    <div class="aspect-[4/5] bg-surface-container border border-outline-variant overflow-hidden group">
+                        <img class="w-full h-full object-cover grayscale opacity-70 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 zoom-on-hover"
+                            data-alt="A gritty, high-contrast black and white archival photo of a 1990s Japanese touring car racing down a track. Intense motion blur on the background, sharp focus on the car. The mood is raw and technical, fitting a premium dark mode racing aesthetic."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuADpxAN3gMIxNKC4iwQS-k98otcid-OP01eagxksSpCVFh8L6ia9ib9Hm2ZzjISsoE8ZBqNH263kmv7sT7qMTBw_20EroH48Z81SKOCEiQmx_Hx4jEAAbJTzu9Mbcp7HkyAgRVlFZMoG2zYiAA6-BidMkEZPya0cyG1t_g6qLTVsap5a4Z1Ug_sic6Qmit6t7MfhNqA4oUQG3IU-4FwCxcsBLyP1KjLoc3c2A6RoLKr1x6Vxb9xqteV8TsC-YwU8uEipTFaaQA2Snb_">
+                        <div
+                            class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-background to-transparent font-technical-data text-technical-data text-on-surface-variant uppercase">
+                            ARCHIVE // 1995 JGTC
+                        </div>
+                    </div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-4 -left-4 w-16 h-16 border-t-2 border-l-2 border-primary opacity-50">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 w-16 h-16 border-b-2 border-r-2 border-primary opacity-50">
+                    </div>
+                </div>
+                <div class="col-span-1 md:col-span-6 md:col-start-7 order-1 md:order-2 flex flex-col gap-6">
+                    <h2
+                        class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase border-b-2 border-outline-variant pb-4">
+                        THE TOM'S LEGACY
+                    </h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Dominating the All Japan Grand Touring Car Championship (JGTC) in the late 90s, the Castrol
+                        TOM'S Supra became an icon of aerodynamic precision and raw power. Its distinctive green and red
+                        livery burned itself into the memories of motorsport enthusiasts worldwide.
+                    </p>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        This concept sneaker distills that aggressive track-focused DNA into a wearable silhouette,
+                        utilizing materials and color-blocking inspired directly by the carbon fiber chassis and iconic
+                        sponsor decals of the original race car.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Product Deep Dive Bento -->
+
+        <!-- The Design Studio Section -->
+        <section
+            class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-dim border-t border-b border-outline-variant w-full">
+            <div class="max-w-7xl mx-auto flex flex-col gap-12">
+                <div
+                    class="flex flex-col md:flex-row gap-8 justify-between items-start md:items-end border-b border-outline-variant pb-6">
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">
+                        The Design Studio
+                    </h2>
+                    <div class="font-technical-data text-technical-data text-on-surface-variant max-w-md">
+                        Exploring the meticulous craftsmanship and raw inspiration that bridges the gap between a 90s
+                        touring car legend and modern streetwear.
+                    </div>
+                </div>
+                <div
+                    class="w-full relative aspect-video md:aspect-[21/9] bg-surface-container overflow-hidden group border border-outline-variant">
+                    <img class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000 zoom-on-hover"
+                        data-alt="Detailed product shots of the Castrol Toyota Supra x Nike Dunk Low concept, showcasing the livery, branding, and technical construction."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1kEOSircOrAwEKI3tucriir1Z9dCTREnn3EmKT0LXXLti6cvtN5nqXVYqz0xtFKcO6YqGvCdstZmCG_5VxO4Obx365Kn9zlyZUPMA_U5wNGE1qPslcuS8EMgeqxcxIeZeqtxHLo1Cldb0symAqT_raq9DPR6g1cbw8EbD1DkMVp5zdGfku2jEeFv-rx_-dUnrp-dxFkZ3Wuc7zasdnT-dYhOLqom8HxuK_BRk-UkprCg_qdM5l8u_RGlGtw03o7b_8DrIWJrevsNr">
+                    <div class="absolute bottom-6 right-6 flex gap-2 z-10">
+                        <div class="w-10 h-10 bg-primary-container border-2 border-outline-variant shadow-lg"
+                            title="Racing Green"></div>
+                        <div class="w-10 h-10 bg-secondary-container border-2 border-outline-variant shadow-lg"
+                            title="Championship Red"></div>
+                        <div class="w-10 h-10 bg-[#fefefe] border-2 border-outline-variant shadow-lg"
+                            title="Optic White"></div>
+                    </div>
+                    <div
+                        class="absolute top-6 left-6 bg-background/80 backdrop-blur border border-outline-variant/30 px-4 py-2 font-technical-data text-technical-data text-on-surface-variant uppercase z-10">
+                        MOODBOARD // ITERATION 04
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent pointer-events-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-4">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-4">Precision
+                            Engineering</h3>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant">
+                            Every curve and panel on this concept sneaker is a deliberate homage to the aerodynamic
+                            supremacy of the GT500 Supra. We didn't just want to copy the colors; we wanted to capture
+                            the aggressive, wind-tunnel-tested geometry that made the original car so menacing on the
+                            track.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-4">Material Selection
+                        </h3>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant">
+                            The material selection process involved sourcing premium leathers and advanced synthetics
+                            that mimic the tactile feel of a race car's interior. From the carbon-fiber-inspired weave
+                            on the heel counter to the high-tensile stitching, every element is engineered to reflect
+                            uncompromised performance and enduring style.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer from JSON -->
+    <footer
+        class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width border-t border-outline-variant/20 grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-stack-lg w-full">
+        <div class="col-span-1 flex flex-col gap-4">
+            <div class="font-headline-md text-headline-md font-bold text-primary">
+                SUPRA x TOM'S
+            </div>
+            <div
+                class="font-technical-data text-technical-data text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity">
+                © 2024 RACING DIVISION. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+        <div class="col-span-1 md:col-span-3 flex flex-wrap gap-8 md:justify-end items-start font-body-md text-body-md">
+            <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity"
+                href="#">Privacy Policy</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity"
+                href="#">Terms of Service</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity"
+                href="#">Shipping</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100 transition-opacity"
+                href="#">Returns</a>
+        </div>
+    </footer>
+
+
+
+
+</body>
+
+</html>

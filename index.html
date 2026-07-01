@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nike × Supra — SUPRA x TOM'S Concept</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@600;700;800&family=Geist:wght@400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-error": "#690005", "on-tertiary": "#2f3131", "tertiary-fixed-dim": "#c6c6c7",
+            "surface-container-low": "#1c1b1b", "on-primary": "#00391f", "tertiary": "#c6c6c7",
+            "surface-tint": "#70db9d", "outline-variant": "#3e4a41", "error": "#ffb4ab",
+            "on-primary-fixed": "#002110", "tertiary-container": "#747676", "error-container": "#93000a",
+            "inverse-on-surface": "#313030", "primary-container": "#008751", "on-secondary-fixed": "#410001",
+            "on-background": "#e5e2e1", "on-primary-fixed-variant": "#00522f", "surface": "#131313",
+            "on-surface": "#e5e2e1", "background": "#131313", "tertiary-fixed": "#e2e2e2",
+            "secondary-fixed": "#ffdad5", "surface-container": "#201f1f", "on-primary-container": "#fdfff9",
+            "primary-fixed": "#8df8b7", "surface-container-high": "#2a2a2a", "surface-container-lowest": "#0e0e0e",
+            "on-tertiary-fixed": "#1a1c1c", "inverse-surface": "#e5e2e1", "on-error-container": "#ffdad6",
+            "primary-fixed-dim": "#70db9d", "primary": "#70db9d", "surface-variant": "#353534",
+            "on-secondary-fixed-variant": "#930007", "on-secondary": "#690004", "outline": "#879489",
+            "on-tertiary-fixed-variant": "#454747", "on-surface-variant": "#bdcabe",
+            "inverse-primary": "#006d40", "on-tertiary-container": "#fefefe",
+            "secondary-fixed-dim": "#ffb4aa", "surface-container-highest": "#353534",
+            "on-secondary-container": "#ffdcd8", "surface-dim": "#131313",
+            "surface-bright": "#393939", "secondary-container": "#ce0210", "secondary": "#ffb4aa"
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          spacing: {
+            unit: "4px", "margin-desktop": "64px", "stack-md": "24px",
+            gutter: "24px", "stack-lg": "48px", "stack-sm": "8px", "margin-mobile": "16px"
+          },
+          fontFamily: {
+            "headline-md": ["Anybody"], "body-lg": ["Geist"], "technical-data": ["JetBrains Mono"],
+            "headline-lg": ["Anybody"], "body-md": ["Geist"], "label-caps": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Anybody"], "display-hero": ["Anybody"]
+          },
+          fontSize: {
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "technical-data": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-lg": ["48px", { lineHeight: "52px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700" }],
+            "headline-lg-mobile": ["32px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "display-hero": ["80px", { lineHeight: "88px", letterSpacing: "-0.04em", fontWeight: "800" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    /* ── Loading screen ─────────────────────────────────────── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 999;
+      transition: opacity 0.6s ease;
+    }
+    #loader.done { opacity: 0; pointer-events: none; }
+
+    #loader-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    #progress-bar-wrap {
+      width: 220px;
+      height: 2px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00e676, #69ff47);
+      border-radius: 2px;
+      transition: width 0.1s linear;
+    }
+
+    /* ── Scroll scaffold ────────────────────────────────────── */
+    #scroll-driver {
+      height: 600vh;
+      position: relative;
+    }
+
+    #sticky-wrap {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #frame-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── Scroll hint ─────────────────────────────────────────── */
+    #hint {
+      position: fixed;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.45);
+      font-family: 'Arial', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #hint.visible { opacity: 1; }
+    #hint.gone    { opacity: 0; }
+    .arrow {
+      width: 16px; height: 16px;
+      border-right: 1.5px solid rgba(255,255,255,0.45);
+      border-bottom: 1.5px solid rgba(255,255,255,0.45);
+      transform: rotate(45deg);
+      animation: bob 1.3s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%,100% { transform: rotate(45deg) translateY(0);   }
+      50%      { transform: rotate(45deg) translateY(5px); }
+    }
+  </style>
+  <style>
+    .speed-glow-primary { box-shadow: 0 0 20px -5px rgba(112, 219, 157, 0.5); }
+    .speed-glow-secondary { box-shadow: 0 0 20px -5px rgba(255, 180, 170, 0.5); }
+    .zoom-on-hover { transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .zoom-on-hover:hover { transform: scale(1.05); }
+    .kinetic-bg {
+      background: linear-gradient(135deg, rgba(18,18,18,1) 0%, rgba(28,28,28,1) 100%);
+      position: relative; overflow: hidden;
+    }
+    .kinetic-bg::after {
+      content: ''; position: absolute;
+      top: 0; left: -100%; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(112,219,157,0.05), transparent);
+      animation: speed-lines 3s infinite linear; pointer-events: none;
+    }
+    @keyframes speed-lines { 0% { transform: translateX(0); } 100% { transform: translateX(200%); } }
+
+    /* ── Hero section overlay ───────────────────────────────── */
+    #hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4); /* subtle dark overlay over shoe first frame */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 10;
+      transition: opacity 0.05s ease-out;
+    }
+
+    /* Animated grid lines background */
+    #hero-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(112,219,157,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112,219,157,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: grid-drift 18s linear infinite;
+      z-index: 0;
+    }
+    @keyframes grid-drift {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Neon speed streak lines */
+    .hero-streak {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #70db9d, transparent);
+      opacity: 0;
+      animation: streak-fly 3.5s ease-in-out infinite;
+    }
+    .hero-streak.red { background: linear-gradient(90deg, transparent, #ce0210, transparent); }
+    @keyframes streak-fly {
+      0%   { opacity: 0; transform: translateX(-120%); }
+      30%  { opacity: 0.7; }
+      70%  { opacity: 0.7; }
+      100% { opacity: 0; transform: translateX(120%); }
+    }
+
+    /* Main title */
+    .hero-collab {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      text-align: center;
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      line-height: 1;
+    }
+
+    .hero-brand-name {
+      font-family: 'Anybody', sans-serif;
+      font-weight: 800;
+      font-size: clamp(56px, 11vw, 140px);
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-transform: uppercase;
+      animation: brand-rise 1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .hero-brand-name.green { color: #70db9d; text-shadow: 0 0 60px rgba(112,219,157,0.5); }
+    @keyframes brand-rise {
+      0%   { opacity: 0; transform: translateY(40px) skewX(-4deg); }
+      100% { opacity: 1; transform: translateY(0)   skewX(0deg); }
+    }
+    .hero-brand-name:nth-child(1) { animation-delay: 0.1s; }
+    .hero-brand-name:nth-child(3) { animation-delay: 0.35s; }
+
+    .hero-x {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(28px, 5vw, 64px);
+      color: #ce0210;
+      font-weight: 700;
+      text-shadow: 0 0 30px rgba(206,2,16,0.7);
+      animation: brand-rise 0.8s cubic-bezier(0.16,1,0.3,1) 0.22s both;
+    }
+
+    .hero-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(10px, 1.4vw, 14px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 20px;
+      animation: brand-rise 1s cubic-bezier(0.16,1,0.3,1) 0.55s both;
+    }
+
+    /* Badge / collab chip */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(112,219,157,0.4);
+      background: rgba(112,219,157,0.06);
+      backdrop-filter: blur(8px);
+      padding: 6px 18px;
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #70db9d;
+      margin-bottom: 32px;
+      animation: brand-rise 0.8s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: #70db9d;
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* Corner tech tags */
+    .hero-tag {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 14px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      z-index: 3;
+      animation: tag-fade 1.2s ease both;
+    }
+    @keyframes tag-fade {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .hero-tag.tl { top: 32px; left: 32px; animation-delay: 0.8s; }
+    .hero-tag.tr { top: 32px; right: 32px; animation-delay: 1s; text-align: right; }
+    .hero-tag.bl { bottom: 100px; left: 32px; animation-delay: 1.1s; }
+    .hero-tag.br { bottom: 100px; right: 32px; animation-delay: 1.2s; text-align: right; }
+
+    /* Divider line */
+    .hero-divider {
+      width: clamp(160px, 30vw, 360px);
+      height: 1px;
+      margin: 22px auto 0;
+      background: linear-gradient(90deg, transparent, #70db9d 40%, #ce0210 60%, transparent);
+      animation: brand-rise 1s ease 0.6s both;
+    }
+
+    /* CTA */
+    .hero-cta {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: brand-rise 1s ease 1.2s both;
+    }
+    .hero-cta-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 12px 36px;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .hero-cta-btn:hover {
+      border-color: #70db9d;
+      color: #70db9d;
+      box-shadow: 0 0 20px rgba(112,219,157,0.2);
+    }
+    .hero-cta-arrow {
+      width: 20px; height: 20px;
+      border-right: 1.5px solid rgba(255,255,255,0.3);
+      border-bottom: 1.5px solid rgba(255,255,255,0.3);
+      transform: rotate(45deg);
+      animation: bob 1.4s ease-in-out infinite;
+    }
+
+    /* Radial glow behind title */
+    .hero-glow {
+      position: absolute;
+      width: 800px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(112,219,157,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading overlay -->
+<div id="loader">
+  <div id="loader-label">Loading frames…</div>
+  <div id="progress-bar-wrap">
+    <div id="progress-bar"></div>
+  </div>
+</div>
+
+<!-- Scroll-driven animation -->
+<div id="scroll-driver">
+  <div id="sticky-wrap">
+    <canvas id="frame-canvas"></canvas>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HERO OVERLAY SECTION — NIKE × SUPRA (Fades on Scroll)
+    ════════════════════════════════════════════════════════════ -->
+    <div id="hero-overlay">
+      <!-- Radial glow -->
+      <div class="hero-glow"></div>
+
+      <!-- Animated speed streaks -->
+      <div class="hero-streak" style="top:28%; width:60%; left:20%; animation-delay:0s;"></div>
+      <div class="hero-streak red" style="top:38%; width:40%; left:30%; animation-delay:0.9s;"></div>
+      <div class="hero-streak" style="top:62%; width:55%; left:15%; animation-delay:1.8s;"></div>
+      <div class="hero-streak red" style="top:72%; width:35%; left:35%; animation-delay:2.5s;"></div>
+
+      <!-- Corner tech tags -->
+      <div class="hero-tag tl">Project 001<br><span style="color:#70db9d">Status: Concept</span></div>
+      <div class="hero-tag tr">Engine: 3S-GTE<br>Class: GT500</div>
+      <div class="hero-tag bl">Collab Drop 2024<br>Limited Release</div>
+      <div class="hero-tag br">Castrol x TOM'S<br>Racing Livery</div>
+
+      <!-- Main collab title -->
+      <div class="hero-collab" style="z-index:3;">
+        <!-- Status badge -->
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Exclusive Collab Drop — Limited Units
+        </div>
+
+        <!-- Brand names -->
+        <div class="hero-brand-row">
+          <span class="hero-brand-name">Nike</span>
+          <span class="hero-x">×</span>
+          <span class="hero-brand-name green">Supra</span>
+        </div>
+
+        <!-- Sub-headline -->
+        <div class="hero-sub">Racing Heritage &nbsp;·&nbsp; Street Culture &nbsp;·&nbsp; GT500 DNA</div>
+
+        <!-- Divider -->
+        <div class="hero-divider"></div>
+      </div>
+
+      <!-- Scroll CTA -->
+      <div class="hero-cta">
+        <button class="hero-cta-btn" onclick="const driver = document.getElementById('scroll-driver'); window.scrollTo({top: driver.offsetTop + window.innerHeight * 1.2, behavior:'smooth'})">
+          Explore the Shoe
+        </button>
+        <div class="hero-cta-arrow"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+(function () {
+  const TOTAL  = 210;
+  const PREFIX = 'frames/ezgif-frame-';
+
+  const canvas  = document.getElementById('frame-canvas');
+  const ctx     = canvas.getContext('2d');
+  const loader  = document.getElementById('loader');
+  const bar     = document.getElementById('progress-bar');
+
+  // ── Resize canvas to match CSS size ─────────────────────────
+  function syncSize() {
+    const rect = canvas.getBoundingClientRect();
+    if (canvas.width !== rect.width || canvas.height !== rect.height) {
+      canvas.width  = rect.width  || window.innerWidth;
+      canvas.height = rect.height || window.innerHeight;
+    }
+  }
+
+  // ── Draw a single image, COVER (fills viewport, no black bars) ─
+  function paint(img) {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    syncSize();
+    const cw = canvas.width, ch = canvas.height;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    // cover: scale up so both dimensions fill the canvas
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale, dh = ih * scale;
+    const dx = (cw - dw) / 2,  dy = (ch - dh) / 2;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  // ── Build frame array ─────────────────────────────────────────
+  const frames = [];
+  for (let i = 1; i <= TOTAL; i++) {
+    const n = String(i).padStart(3, '0');
+    const img = new Image();
+    img.src = PREFIX + n + '.jpg';
+    frames.push(img);
+  }
+
+  // ── Wait until FIRST frame is ready, show it, then begin ─────
+  let loadedCount = 0;
+  let ready = false;
+  let currentIdx = 0;   // the frame actually painted
+  let targetIdx  = 0;   // frame scroll wants
+  let lerpIdx    = 0;   // smoothed
+
+  function onFrameLoad(i) {
+    loadedCount++;
+    const pct = (loadedCount / TOTAL) * 100;
+    bar.style.width = pct + '%';
+
+    // Draw first frame the instant it loads so screen isn't blank
+    if (i === 0 && !ready) {
+      syncSize();
+      paint(frames[0]);
+      ready = true;
+      // Fade out loader after first frame
+      setTimeout(() => {
+        loader.classList.add('done');
+      }, 300);
+    }
+  }
+
+  frames.forEach((img, i) => {
+    if (img.complete && img.naturalWidth) {
+      onFrameLoad(i);
+    } else {
+      img.onload  = () => onFrameLoad(i);
+      img.onerror = () => { loadedCount++; }; // skip bad frames
+    }
+  });
+
+  // ── Scroll handler — scoped to #scroll-driver only ───────────
+  const driver      = document.getElementById('scroll-driver');
+  const heroOverlay = document.getElementById('hero-overlay');
+
+  window.addEventListener('scroll', () => {
+    const driverTop    = driver.offsetTop;
+    const driverHeight = driver.offsetHeight;
+    // How far into the driver we've scrolled (clamp 0‥1)
+    const raw      = (window.scrollY - driverTop) / (driverHeight - window.innerHeight);
+    const progress = Math.min(Math.max(raw, 0), 1);
+
+    // Fade overlay from progress 0.0 to 0.2
+    const fadeThreshold = 0.2;
+    const opacity = Math.max(0, 1 - (progress / fadeThreshold));
+    heroOverlay.style.opacity = opacity;
+    if (opacity === 0) {
+      heroOverlay.style.pointerEvents = 'none';
+    } else {
+      heroOverlay.style.pointerEvents = 'auto';
+    }
+
+    // Map frames: wait for overlay to fade out, or start rotation slowly
+    let frameProgress = 0;
+    if (progress > fadeThreshold) {
+      frameProgress = (progress - fadeThreshold) / (1 - fadeThreshold);
+    }
+    targetIdx = frameProgress * (TOTAL - 1);
+  }, { passive: true });
+
+  // ── RAF loop with lerp ────────────────────────────────────────
+  function tick() {
+    lerpIdx += (targetIdx - lerpIdx) * 0.1;
+    const idx = Math.round(lerpIdx);
+
+    if (idx !== currentIdx || canvas.width === 0) {
+      const img = frames[Math.min(idx, TOTAL - 1)];
+      if (img && img.complete && img.naturalWidth) {
+        paint(img);
+        currentIdx = idx;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Start RAF — also handles resize repaints
+  window.addEventListener('resize', () => { syncSize(); paint(frames[currentIdx]); });
+  requestAnimationFrame(tick);
+
+})();
+</script>
+
+<main class="bg-background text-on-background font-body-md selection:bg-primary/30 selection:text-primary">
+
+  <!-- Heritage Section -->
+  <section class="pt-16 pb-4 md:pt-20 md:pb-6 px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto mt-6 mb-0">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+      <div class="col-span-1 md:col-span-5 order-2 md:order-1 relative">
+        <div class="aspect-[4/5] bg-surface-container border border-outline-variant overflow-hidden group">
+          <img class="w-full h-full object-cover grayscale opacity-70 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 zoom-on-hover" alt="A gritty, high-contrast black and white archival photo of a 1990s Japanese touring car racing down a track." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADpxAN3gMIxNKC4iwQS-k98otcid-OP01eagxksSpCVFh8L6ia9ib9Hm2ZzjISsoE8ZBqNH263kmv7sT7qMTBw_20EroH48Z81SKOCEiQmx_Hx4jEAAbJTzu9Mbcp7HkyAgRVlFZMoG2zYiAA6-BidMkEZPya0cyG1t_g6qLTVsap5a4Z1Ug_sic6Qmit6t7MfhNqA4oUQG3IU-4FwCxcsBLyP1KjLoc3c2A6RoLKr1x6Vxb9xqteV8TsC-YwU8uEipTFaaQA2Snb_">
+          <div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-background to-transparent font-technical-data text-technical-data text-on-surface-variant uppercase">
+            ARCHIVE // 1995 JGTC
+          </div>
+        </div>
+        <!-- Decorative corner brackets -->
+        <div class="absolute -top-4 -left-4 w-16 h-16 border-t-2 border-l-2 border-primary opacity-50"></div>
+        <div class="absolute -bottom-4 -right-4 w-16 h-16 border-b-2 border-r-2 border-primary opacity-50"></div>
+      </div>
+      <div class="col-span-1 md:col-span-6 md:col-start-7 order-1 md:order-2 flex flex-col gap-6">
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase border-b-2 border-outline-variant pb-4">
+          THE TOM'S LEGACY
+        </h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">
+          Dominating the All Japan Grand Touring Car Championship (JGTC) in the late 90s, the Castrol TOM'S Supra became an icon of aerodynamic precision and raw power. Its distinctive green and red livery burned itself into the memories of motorsport enthusiasts worldwide.
+        </p>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          This concept sneaker distills that aggressive track-focused DNA into a wearable silhouette, utilizing materials and color-blocking inspired directly by the carbon fiber chassis and iconic sponsor decals of the original race car.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sneaker Tech DNA Blueprint Section -->
+  <section class="py-4 px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto my-0">
+    <div class="border-t border-b border-outline-variant/20 py-12 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4">
+      <div class="flex flex-col gap-3">
+        <span class="font-technical-data text-xs text-primary font-bold tracking-widest uppercase">01 // CHASSIS UPPER</span>
+        <h4 class="font-headline-md text-lg text-on-surface uppercase">GT500 Leather Panels</h4>
+        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+          Premium full-grain leather in Optic White, engineered to match the endurance standards of high-performance racing footwear.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 border-t md:border-t-0 md:border-l border-outline-variant/20 pt-6 md:pt-0 md:pl-6">
+        <span class="font-technical-data text-xs text-primary font-bold tracking-widest uppercase">02 // STABILITY</span>
+        <h4 class="font-headline-md text-lg text-on-surface uppercase">Carbon Fiber Counter</h4>
+        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+          The heel counter features lightweight carbon fiber weave inserts, adding torsional stiffness inspired by the Castrol Supra tub.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 border-t md:border-t-0 md:border-l border-outline-variant/20 pt-6 md:pt-0 md:pl-6">
+        <span class="font-technical-data text-xs text-primary font-bold tracking-widest uppercase">03 // GRAPHICS</span>
+        <h4 class="font-headline-md text-lg text-on-surface uppercase">Dunlop & Toyota Badging</h4>
+        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+          Authentic sponsor logo placements, Dunlop side decals, and Toyota livery prints embedded directly into the leather grains.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 border-t md:border-t-0 md:border-l border-outline-variant/20 pt-6 md:pt-0 md:pl-6">
+        <span class="font-technical-data text-xs text-primary font-bold tracking-widest uppercase">04 // OUTSOLE</span>
+        <h4 class="font-headline-md text-lg text-on-surface uppercase">High-Grip Cupsole</h4>
+        <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+          A customized pivot-point rubber cupsole with racing green accents for maximum street-ready durability and traction.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Design Studio Section -->
+  <section class="py-24 md:py-36 px-margin-mobile md:px-margin-desktop bg-surface-dim border-t border-b border-outline-variant w-full my-6 md:my-10">
+    <div class="max-w-7xl mx-auto flex flex-col gap-12">
+      <div class="flex flex-col md:flex-row gap-8 justify-between items-start md:items-end border-b border-outline-variant pb-6">
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">The Design Studio</h2>
+        <div class="font-technical-data text-technical-data text-on-surface-variant max-w-md">
+          Exploring the meticulous craftsmanship and raw inspiration that bridges the gap between a 90s touring car legend and modern streetwear.
+        </div>
+      </div>
+      <div class="w-full relative aspect-video md:aspect-[21/9] bg-surface-container overflow-hidden group border border-outline-variant">
+        <img class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000 zoom-on-hover" alt="Detailed product shots of the Castrol Toyota Supra x Nike Dunk Low concept, showcasing the livery, branding, and technical construction." src="assets/images/Gemini_Generated_Image_27c3ig27c3ig27c3.png">
+        <div class="absolute bottom-6 right-6 flex gap-2 z-10">
+          <div class="w-10 h-10 bg-primary-container border-2 border-outline-variant shadow-lg" title="Racing Green"></div>
+          <div class="w-10 h-10 bg-secondary-container border-2 border-outline-variant shadow-lg" title="Championship Red"></div>
+          <div class="w-10 h-10 bg-[#fefefe] border-2 border-outline-variant shadow-lg" title="Optic White"></div>
+        </div>
+        <div class="absolute top-6 left-6 bg-background/80 backdrop-blur border border-outline-variant/30 px-4 py-2 font-technical-data text-technical-data text-on-surface-variant uppercase z-10">
+          MOODBOARD // ITERATION 04
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent pointer-events-none"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-4">
+        <div>
+          <h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-4">Precision Engineering</h3>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            Every curve and panel on this concept sneaker is a deliberate homage to the aerodynamic supremacy of the GT500 Supra. We didn't just want to copy the colors; we wanted to capture the aggressive, wind-tunnel-tested geometry that made the original car so menacing on the track.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-headline-md text-headline-md uppercase text-on-surface mb-4">Material Selection</h3>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">
+            The material selection process involved sourcing premium leathers and advanced synthetics that mimic the tactile feel of a race car's interior. From the carbon-fiber-inspired weave on the heel counter to the high-tensile stitching, every element is engineered to reflect uncompromised performance and enduring style.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-stack-lg w-full">
+  <div class="col-span-1 flex flex-col gap-4">
+    <div class="font-headline-md text-headline-md font-bold text-primary">SUPRA x TOM'S</div>
+    <div class="font-technical-data text-technical-data text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity">
+      © 2024 RACING DIVISION. ALL RIGHTS RESERVED.
+    </div>
+  </div>
+  <div class="col-span-1 md:col-span-3 flex flex-wrap gap-8 md:justify-end items-start font-body-md text-body-md">
+    <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Shipping</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Returns</a>
+  </div>
+</footer>
+
+</body>
+</html>
